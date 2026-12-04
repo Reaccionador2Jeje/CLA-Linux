@@ -31,7 +31,8 @@ for path in Path(".").rglob("*"):
             content = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
-        if "CLA Linux" in content or "Caja Los Andes" in content or "cla-common" in content or "branding/cla" in content:
+        legacy_tokens = ("CLA" + " Linux", "Caja" + " Los Andes", "cla-" + "common", "branding/" + "cla")
+        if any(token in content for token in legacy_tokens):
             print(f"Legacy project identity remains in: {path}", file=sys.stderr)
             raise SystemExit(1)
 print("CALDRIX Linux repository validation passed.")
