@@ -1,4 +1,4 @@
-# Calamares integration
+# CALDRIX Calamares integration
 
 This is a starting point, not a validated installer. Confirm module names and configuration keys against Debian Stable's Calamares package. Test UEFI boot, partitioning, encryption, bootloader installation, failure recovery and post-install boot in disposable virtual machines.
 
