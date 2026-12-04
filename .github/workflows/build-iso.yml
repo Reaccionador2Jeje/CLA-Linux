@@ -25,19 +25,24 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: caldrix-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.edition || 'desktop' }}-${{ inputs.architecture || 'amd64' }}
+  cancel-in-progress: true
+
 jobs:
   build:
+    timeout-minutes: 20
     runs-on: ${{ inputs.architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install build dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap xorriso squashfs-tools mtools dosfstools ca-certificates debian-archive-keyring
+          sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 update
+          sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 install -y live-build debootstrap xorriso squashfs-tools mtools dosfstools ca-certificates debian-archive-keyring
           if [ "$(uname -m)" = "aarch64" ]; then
-            sudo apt-get install -y grub-efi-arm64-bin
+            sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 install -y grub-efi-arm64-bin
           else
-            sudo apt-get install -y grub-pc-bin grub-efi-amd64-bin isolinux syslinux-common
+            sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 install -y grub-pc-bin grub-efi-amd64-bin isolinux syslinux-common
           fi
       - name: Build ISO
         run: |
