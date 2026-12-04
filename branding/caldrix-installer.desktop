@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install CALDRIX Linux
+Name[es]=Instalar CALDRIX Linux
+GenericName=Enterprise system installer
+GenericName[es]=Instalador del sistema empresarial
+Comment=Install CALDRIX Linux on this computer
+Comment[es]=Instala CALDRIX Linux en este equipo
+Exec=pkexec calamares
+Icon=/usr/share/caldrix/installer.svg
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
+Keywords=CALDRIX;install;installer;enterprise;
