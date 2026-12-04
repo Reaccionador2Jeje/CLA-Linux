@@ -1,0 +1,8 @@
+xorg
+openbox
+lightdm
+lightdm-gtk-greeter
+firefox-esr
+calamares
+x11-xserver-utils
+unclutter
