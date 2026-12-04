@@ -41,7 +41,6 @@ if [[ "$EDITION" == "desktop" ]]; then
   mkdir -p "$INCLUDES/usr/share/applications" "$INCLUDES/usr/share/caldrix"
   install -m 0644 "$ROOT_DIR/branding/caldrix-installer.desktop" "$INCLUDES/usr/share/applications/caldrix-installer.desktop"
   install -m 0644 "$ROOT_DIR/branding/caldrix-installer.svg" "$INCLUDES/usr/share/caldrix/installer.svg"
-  install -m 0644 "$ROOT_DIR/branding/caldrix-kdeglobals" "$INCLUDES/etc/skel/.config/kdeglobals"
   mkdir -p "$INCLUDES/etc/skel/.config"
   install -m 0644 "$ROOT_DIR/branding/caldrix-kdeglobals" "$INCLUDES/etc/skel/.config/kdeglobals"
 fi
