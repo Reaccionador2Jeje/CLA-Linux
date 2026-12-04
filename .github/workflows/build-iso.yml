@@ -33,7 +33,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y live-build debootstrap xorriso squashfs-tools mtools dosfstools ca-certificates
+          sudo apt-get install -y live-build debootstrap xorriso squashfs-tools mtools dosfstools ca-certificates debian-archive-keyring
           if [ "$(uname -m)" = "aarch64" ]; then
             sudo apt-get install -y grub-efi-arm64-bin
           else
