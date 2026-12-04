@@ -1,4 +1,4 @@
-name: Build CLA Linux ISO
+name: Build CALDRIX Linux ISO
 
 on:
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
       - name: Upload image and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: CLA-${{ inputs.edition }}-trixie-${{ inputs.architecture }}
+          name: CALDRIX-${{ inputs.edition }}-trixie-${{ inputs.architecture }}
           path: |
             build-output/*.iso
             build-output/*.sha256
