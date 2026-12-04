@@ -44,6 +44,23 @@ jobs:
           else
             sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 install -y grub-pc-bin grub-efi-amd64-bin isolinux syslinux-common
           fi
+          # Debian moved Contents indexes under the component directory.
+          # Patch live-build's legacy firmware lookup to request main/Contents.
+          sudo python3 - <<'PY'
+          from pathlib import Path
+          helper = Path("/usr/lib/live/build/lb_chroot_linux-image")
+          if not helper.is_file():
+              raise SystemExit(f"live-build helper not found: {helper}")
+          source = helper.read_text()
+          old = "/Contents-${LB_ARCHITECTURES}.gz"
+          new = "/main/Contents-${LB_ARCHITECTURES}.gz"
+          count = source.count(old)
+          if count == 0:
+              raise SystemExit("Expected legacy Contents index URL was not found; refusing an unverified patch.")
+          helper.write_text(source.replace(old, new))
+          print(f"Patched {count} legacy Contents index URL(s) in {helper}")
+          PY
+          grep -n 'Contents-' /usr/lib/live/build/lb_chroot_linux-image
       - name: Build ISO
         run: |
           EDITION="${{ github.event_name == 'workflow_dispatch' && inputs.edition || 'desktop' }}"
