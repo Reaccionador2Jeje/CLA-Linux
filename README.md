@@ -1,8 +1,12 @@
-# CLA Linux
+# CALDRIX Linux
 
-Debian Stable-based enterprise Linux concept with three independent editions: Desktop, Server and Kiosk, targeting amd64 and arm64.
+**The Business Computing Platform**
 
-> **Unofficial concept:** This is an independent project proposal. It is not affiliated with, endorsed by, or an official product of Caja Los Andes. Do not use its trademarks, logos or protected assets without permission.
+CALDRIX Linux is an independent Debian Stable-based operating system platform designed for organizations of different sizes and industries. It provides three focused editions—Desktop, Server and Kiosk—for amd64 and arm64 systems.
+
+## Project identity
+
+CALDRIX is an independent community software project. It is not affiliated with, endorsed by, sponsored by, or an official product of any company or institution. The name and visual identity are original project branding and must not imply third-party sponsorship.
 
 ## Status
 
@@ -12,9 +16,9 @@ Initial implementation scaffold. Build profiles and CI workflows are provided, b
 
 | Edition | Purpose | Main environment |
 |---|---|---|
-| Desktop | General workstation | KDE Plasma |
-| Server | Minimal server | Headless |
-| Kiosk | Restricted terminal | X11 + Openbox |
+| CALDRIX Desktop | General workstation | KDE Plasma |
+| CALDRIX Server | Minimal server | Headless |
+| CALDRIX Kiosk | Restricted terminal | X11 + Openbox |
 
 ## Supported architectures
 
@@ -35,11 +39,11 @@ sudo ./build/build-iso.sh desktop amd64
 
 Choose `desktop`, `server` or `kiosk`, and `amd64` or `arm64`.
 
-Output: `build-output/CLA-<Edition>-trixie-<Architecture>.iso` plus SHA-256 checksum.
+Output: `build-output/CALDRIX-<Edition>-trixie-<Architecture>.iso` plus SHA-256 checksum.
 
-## CLA Central
+## CALDRIX Central
 
-CLA Central is a planned management platform. The API, agent, enrollment, identity and audit services are **not implemented** in this initial version. No remote management or telemetry is enabled by default.
+CALDRIX Central is a planned management platform. The API, agent, enrollment, identity and audit services are **not implemented** in this initial version. No remote management or telemetry is enabled by default.
 
 ## Safety and readiness
 
