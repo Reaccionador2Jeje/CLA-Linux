@@ -45,10 +45,10 @@ if [[ "$EDITION" == "desktop" ]]; then
   install -m 0644 "$ROOT_DIR/branding/caldrix-kdeglobals" "$INCLUDES/etc/skel/.config/kdeglobals"
 fi
 if [[ "$EDITION" == "desktop" || "$EDITION" == "kiosk" ]]; then
-  mkdir -p "$INCLUDES/etc/calamares/branding/caldrix"
-  install -m 0644 "$ROOT_DIR/installer/calamares/calamares.conf" "$INCLUDES/etc/calamares/calamares.conf"
-  install -m 0644 "$ROOT_DIR/installer/calamares/branding/caldrix/branding.desc" "$INCLUDES/etc/calamares/branding/caldrix/branding.desc"
-  install -m 0644 "$ROOT_DIR/branding/caldrix-logo.svg" "$INCLUDES/etc/calamares/branding/caldrix/logo.svg"
+  mkdir -p "$INCLUDES/etc/calamares" "$INCLUDES/usr/share/calamares/branding/caldrix"
+  install -m 0644 "$ROOT_DIR/installer/calamares/calamares.conf" "$INCLUDES/etc/calamares/settings.conf"
+  install -m 0644 "$ROOT_DIR/installer/calamares/branding/caldrix/branding.desc" "$INCLUDES/usr/share/calamares/branding/caldrix/branding.desc"
+  install -m 0644 "$ROOT_DIR/branding/caldrix-logo.svg" "$INCLUDES/usr/share/calamares/branding/caldrix/logo.svg"
 fi
 cd "$WORK_DIR"
 lb config --distribution "$DEBIAN_SUITE" --architectures "$ARCH" --binary-images iso-hybrid --archive-areas "main contrib non-free non-free-firmware" --apt-recommends true --debian-installer false --iso-application "CALDRIX Linux $EDITION" --iso-publisher "CALDRIX Linux Project" --iso-volume "CALDRIX_${EDITION^^}_$ARCH" --bootappend-live "boot=live components username=caldrix hostname=caldrix-$EDITION locales=es_CL.UTF-8 keyboard-layouts=latam"
