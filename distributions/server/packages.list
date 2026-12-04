@@ -1,0 +1,10 @@
+openssh-server
+sudo
+ca-certificates
+curl
+wget
+vim-tiny
+tmux
+chrony
+nftables
+apparmor
