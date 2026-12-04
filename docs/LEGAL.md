@@ -50,7 +50,7 @@ Nothing in this notice excludes rights or responsibilities that cannot legally b
 
 A rights holder or other affected party may contact the maintainer through the repository's GitHub Issues page:
 
-https://github.com/Reaccionador2Jeje/CLA-Linux/issues
+https://github.com/Reaccionador2Jeje/CALDRIX-Linux/issues
 
 Please identify the material at issue and the relevant concern. The maintainer will review good-faith reports and, where appropriate, remove or modify material, change the project name, or take other reasonable steps.
 
@@ -65,5 +65,5 @@ Before commercial release, obtain independent legal advice and any permissions t
 ## 9. Project contact
 
 - Maintainer: AtDev / Reaccionador2Jeje
-- Current repository location: https://github.com/Reaccionador2Jeje/CLA-Linux
-- Issues: https://github.com/Reaccionador2Jeje/CLA-Linux/issues
+- Current repository location: https://github.com/Reaccionador2Jeje/CALDRIX-Linux
+- Issues: https://github.com/Reaccionador2Jeje/CALDRIX-Linux/issues
