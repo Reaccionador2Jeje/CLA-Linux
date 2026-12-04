@@ -1,0 +1,12 @@
+build-output/
+.build/
+.chroot/
+.binary/
+.cache/
+*.iso
+*.sha256
+*.log
+__pycache__/
+.pytest_cache/
+.env
+.venv/
