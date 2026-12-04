@@ -45,4 +45,4 @@ CLA Central is a planned management platform. The API, agent, enrollment, identi
 
 Do not install this experimental image on a computer containing important data. Test only in disposable virtual machines until boot, partitioning, installation, recovery, security and hardware compatibility have been independently verified.
 
-See [Architecture](docs/ARCHITECTURE.md), [Security](docs/SECURITY.md), [Roadmap](docs/ROADMAP.md) and [Contributing](CONTRIBUTING.md).
+See [Legal Notice](docs/LEGAL.md), [Architecture](docs/ARCHITECTURE.md), [Security](docs/SECURITY.md), [Roadmap](docs/ROADMAP.md) and [Contributing](CONTRIBUTING.md).
