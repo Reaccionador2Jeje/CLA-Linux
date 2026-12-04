@@ -15,19 +15,42 @@ mkdir -p "$OUTPUT_DIR" "$WORK_DIR"
 rm -rf "$WORK_DIR"/*
 cp -a "$ROOT_DIR/config/." "$WORK_DIR/config/"
 cp "$ROOT_DIR/distributions/$EDITION/packages.list" "$WORK_DIR/config/package-lists/caldrix-$EDITION.list.chroot"
-if [[ "$EDITION" == "desktop" || "$EDITION" == "kiosk" ]]; then
-  mkdir -p "$WORK_DIR/config/includes.chroot/etc/calamares/branding/caldrix"
-  cp "$ROOT_DIR/installer/calamares/calamares.conf" "$WORK_DIR/config/includes.chroot/etc/calamares/calamares.conf"
-  cp "$ROOT_DIR/installer/calamares/branding/caldrix/branding.desc" "$WORK_DIR/config/includes.chroot/etc/calamares/branding/caldrix/branding.desc"
-fi
-mkdir -p "$WORK_DIR/config/includes.chroot/etc"
-cat > "$WORK_DIR/config/includes.chroot/etc/caldrix-release" <<EOF
+INCLUDES="$WORK_DIR/config/includes.chroot"
+mkdir -p "$INCLUDES/etc" "$INCLUDES/usr/share/caldrix" "$INCLUDES/usr/share/backgrounds/caldrix"
+install -m 0644 "$ROOT_DIR/branding/caldrix-wallpaper.svg" "$INCLUDES/usr/share/backgrounds/caldrix/wallpaper.svg"
+install -m 0644 "$ROOT_DIR/branding/caldrix-logo.svg" "$INCLUDES/usr/share/caldrix/logo.svg"
+cat > "$INCLUDES/etc/caldrix-release" <<EOF
 NAME="CALDRIX Linux"
 EDITION="$EDITION"
 VERSION="0.1.0"
 DEBIAN_SUITE="$DEBIAN_SUITE"
 ARCHITECTURE="$ARCH"
 EOF
+cat > "$INCLUDES/etc/issue" <<'EOF'
+CALDRIX Linux \\n \\l
+The Business Computing Platform
+EOF
+cat > "$INCLUDES/etc/motd" <<'EOF'
+CALDRIX Linux
+THE BUSINESS COMPUTING PLATFORM
+
+Independent enterprise computing platform.
+Documentation: https://github.com/Reaccionador2Jeje/CALDRIX-Linux
+EOF
+if [[ "$EDITION" == "desktop" ]]; then
+  mkdir -p "$INCLUDES/usr/share/applications" "$INCLUDES/usr/share/caldrix"
+  install -m 0644 "$ROOT_DIR/branding/caldrix-installer.desktop" "$INCLUDES/usr/share/applications/caldrix-installer.desktop"
+  install -m 0644 "$ROOT_DIR/branding/caldrix-installer.svg" "$INCLUDES/usr/share/caldrix/installer.svg"
+  install -m 0644 "$ROOT_DIR/branding/caldrix-kdeglobals" "$INCLUDES/etc/skel/.config/kdeglobals"
+  mkdir -p "$INCLUDES/etc/skel/.config"
+  install -m 0644 "$ROOT_DIR/branding/caldrix-kdeglobals" "$INCLUDES/etc/skel/.config/kdeglobals"
+fi
+if [[ "$EDITION" == "desktop" || "$EDITION" == "kiosk" ]]; then
+  mkdir -p "$INCLUDES/etc/calamares/branding/caldrix"
+  install -m 0644 "$ROOT_DIR/installer/calamares/calamares.conf" "$INCLUDES/etc/calamares/calamares.conf"
+  install -m 0644 "$ROOT_DIR/installer/calamares/branding/caldrix/branding.desc" "$INCLUDES/etc/calamares/branding/caldrix/branding.desc"
+  install -m 0644 "$ROOT_DIR/branding/caldrix-logo.svg" "$INCLUDES/etc/calamares/branding/caldrix/logo.svg"
+fi
 cd "$WORK_DIR"
 lb config --distribution "$DEBIAN_SUITE" --architectures "$ARCH" --binary-images iso-hybrid --archive-areas "main contrib non-free non-free-firmware" --apt-recommends true --debian-installer false --iso-application "CALDRIX Linux $EDITION" --iso-publisher "CALDRIX Linux Project" --iso-volume "CALDRIX_${EDITION^^}_$ARCH" --bootappend-live "boot=live components username=caldrix hostname=caldrix-$EDITION locales=es_CL.UTF-8 keyboard-layouts=latam"
 lb build
