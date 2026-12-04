@@ -1,0 +1,4 @@
+# CALDRIX Linux security updates for Debian 13 Trixie
+# live-build's legacy automatic security suite uses trixie/updates,
+# which no longer exists. Disable that generated entry and use the current suite.
+deb https://security.debian.org/debian-security trixie-security main contrib non-free non-free-firmware
