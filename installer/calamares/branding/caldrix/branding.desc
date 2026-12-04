@@ -1,4 +1,9 @@
 componentName: CALDRIX Linux
 shortName: CALDRIX
 version: 0.1.0
+shortVersion: "0.1"
+bootloaderEntryName: CALDRIX Linux
+productUrl: https://github.com/Reaccionador2Jeje/CALDRIX-Linux
+supportUrl: https://github.com/Reaccionador2Jeje/CALDRIX-Linux/issues
 welcomeStyle: sidebar
+windowExpanding: true
