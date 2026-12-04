@@ -13,7 +13,7 @@ required = [
     "distributions/kiosk/packages.list",
     "build/build-iso.sh",
     "installer/calamares/calamares.conf",
-    "installer/calamares/branding/caldrix/branding.desc",
+    "installer/calamares/branding/caldrix/branding.desc",\n    "branding/caldrix-logo.svg", "branding/caldrix-wallpaper.svg",\n    "branding/caldrix-installer.desktop", "branding/caldrix-installer.svg",\n    "branding/caldrix-kdeglobals", "docs/DESIGN.md",
 ]
 missing = [p for p in required if not Path(p).is_file()]
 if missing:
@@ -35,6 +35,14 @@ for path in Path(".").rglob("*"):
         if any(token in content for token in legacy_tokens):
             print(f"Legacy project identity remains in: {path}", file=sys.stderr)
             raise SystemExit(1)
+conf = Path("installer/calamares/calamares.conf").read_text()
+if "branding: caldrix" not in conf or "settings.conf" not in Path("build/build-iso.sh").read_text():
+    print("Calamares branding integration is incomplete.", file=sys.stderr)
+    raise SystemExit(1)
+launcher = Path("branding/caldrix-installer.desktop").read_text()
+if "Exec=pkexec calamares" not in launcher or "Name[es]=Instalar CALDRIX Linux" not in launcher:
+    print("CALDRIX installer menu launcher is incomplete.", file=sys.stderr)
+    raise SystemExit(1)
 print("CALDRIX Linux repository validation passed.")
 PY
 bash -n build/build-iso.sh
