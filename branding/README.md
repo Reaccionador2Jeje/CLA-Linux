@@ -1,3 +1,3 @@
-# Branding assets
+# CALDRIX branding assets
 
-Reserved for original CLA Linux concept artwork. No Caja Los Andes logo, trademark or protected brand asset is included. Use only original artwork or assets with compatible licenses.
+Reserved for original CALDRIX Linux artwork, icons, wallpapers and visual identity. Use only original artwork or assets with compatible licenses. Do not use third-party logos or visual identities without written authorization.
