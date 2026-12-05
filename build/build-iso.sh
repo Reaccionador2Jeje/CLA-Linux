@@ -51,7 +51,7 @@ if [[ "$EDITION" == "desktop" || "$EDITION" == "kiosk" ]]; then
   install -m 0644 "$ROOT_DIR/branding/caldrix-logo.svg" "$INCLUDES/usr/share/calamares/branding/caldrix/logo.svg"
 fi
 cd "$WORK_DIR"
-lb config --mode debian --distribution "$DEBIAN_SUITE" --architectures "$ARCH" --mirror-bootstrap https://deb.debian.org/debian --mirror-chroot https://deb.debian.org/debian --mirror-binary https://deb.debian.org/debian --security false --binary-images iso-hybrid --archive-areas "main contrib non-free non-free-firmware" --apt-recommends true --debian-installer false --iso-application "CALDRIX Linux $EDITION" --iso-publisher "CALDRIX Linux Project" --iso-volume "CALDRIX_${EDITION^^}_$ARCH" --bootappend-live "boot=live components username=caldrix hostname=caldrix-$EDITION locales=es_CL.UTF-8 keyboard-layouts=latam"
+lb config --mode debian --initsystem systemd --distribution "$DEBIAN_SUITE" --architectures "$ARCH" --mirror-bootstrap https://deb.debian.org/debian --mirror-chroot https://deb.debian.org/debian --mirror-binary https://deb.debian.org/debian --security false --binary-images iso-hybrid --archive-areas "main contrib non-free non-free-firmware" --apt-recommends true --debian-installer false --iso-application "CALDRIX Linux $EDITION" --iso-publisher "CALDRIX Linux Project" --iso-volume "CALDRIX_${EDITION^^}_$ARCH" --bootappend-live "boot=live components username=caldrix hostname=caldrix-$EDITION locales=es_CL.UTF-8 keyboard-layouts=latam"
 lb build
 ISO_SOURCE="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
 [[ -n "$ISO_SOURCE" ]] || { echo "No ISO was produced." >&2; exit 1; }
