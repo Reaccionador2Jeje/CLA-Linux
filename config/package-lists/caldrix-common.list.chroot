@@ -17,3 +17,4 @@ openssh-client
 apparmor
 apparmor-utils
 systemd-timesyncd
+live-config-systemd
