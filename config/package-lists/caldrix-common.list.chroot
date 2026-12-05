@@ -18,3 +18,4 @@ apparmor
 apparmor-utils
 systemd-timesyncd
 live-config-systemd
+isolinux
