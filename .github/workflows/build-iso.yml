@@ -61,6 +61,17 @@ jobs:
           print(f"Patched {count} legacy Contents index URL(s) in {helper}")
           PY
           grep -n 'Contents-' /usr/lib/live/build/lb_chroot_linux-image
+          # Debian 13 relocated ISOLINUX/SYSLINUX modules; repair live-build's
+          # bundled theme links before it copies them into the chroot.
+          ISO_THEME=/usr/share/live/build/bootloaders/isolinux
+          test -d "$ISO_THEME"
+          sudo ln -sfn /usr/lib/ISOLINUX/isolinux.bin "$ISO_THEME/isolinux.bin"
+          sudo ln -sfn /usr/lib/syslinux/modules/bios/vesamenu.c32 "$ISO_THEME/vesamenu.c32"
+          sudo test -e /usr/lib/ISOLINUX/isolinux.bin
+          sudo test -e /usr/lib/syslinux/modules/bios/vesamenu.c32
+          # live-build's Debian-mode theme hook expects this archive to exist.
+          sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 install -y cpio
+          printf '' | cpio -o -H newc | sudo tee "$ISO_THEME/bootlogo" >/dev/null
       - name: Build ISO
         run: |
           EDITION="${{ github.event_name == 'workflow_dispatch' && inputs.edition || 'desktop' }}"
